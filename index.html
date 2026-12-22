@@ -1,165 +1,309 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zyxel Networks｜Nebula 2027 企業網路健檢清單</title>
+  <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- 載入 Inter 與繁體中文字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .fade-in { animation: fadeIn 0.35s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .fade-in { animation: fadeIn 0.35s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     details > summary { list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
+    .bar-fill { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+  <!-- 1. 頂部標題與進度條（Sticky Header） -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div>
         <div class="flex items-center gap-2">
           <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-          <span class="text-xs font-semibold tracking-wider text-blue-700 uppercase">Zyxel Networks｜Nebula</span>
+          <span class="text-xs font-bold tracking-wider text-blue-600 uppercase">Zyxel Networks｜Nebula</span>
         </div>
-        <h1 class="text-lg sm:text-xl font-bold text-slate-900">2027 企業網路健檢清單</h1>
+        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">2027 企業網路健檢清單</h1>
       </div>
-      <div class="flex items-center gap-4 text-sm">
-        <div class="text-slate-600">
+      <div class="flex items-center gap-3 text-xs sm:text-sm">
+        <div class="text-slate-600 font-medium">
           已完成：<span id="answeredCount" class="font-bold text-slate-900">0</span> / 25
         </div>
-        <div class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-semibold">
+        <div class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-bold border border-blue-100">
           得分：<span id="yesScore">0</span> / 25
         </div>
       </div>
     </div>
     <div class="w-full h-1.5 bg-slate-100">
-      <div id="progressBar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+      <div id="progressBar" class="h-full bg-blue-600 bar-fill" style="width: 0%;"></div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
-    <!-- Intro -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <p class="text-sm font-semibold text-blue-600 mb-2">5 大面向 × 25 個問題</p>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">開工前問自己一次，就知道今年的網路預算該花在哪</h2>
-      <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
-        逐題回答，做到的勾「<strong>是</strong>」，沒做到或不確定的勾「<strong>否</strong>」。全部填寫完成並留下聯絡資訊後，系統將立即為您產生<strong>專屬健檢分析與改善建議</strong>，並提供兩份 2027 解決方案指南線上領取連結。
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+    <!-- 2. 最上方「資安與斷網風險」EDM 導讀區塊（白色大卡片） -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8">
+      <!-- 區塊一 -->
+      <div class="text-center max-w-2xl mx-auto space-y-3.5">
+        <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold tracking-wider border border-blue-100">
+          2027 年度 IT 規劃前哨站
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight tracking-tight">
+          資安與斷網風險升高，企業加速佈局網路韌性
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed text-left sm:text-center">
+          根據金管會公布資訊，台灣 2026 上半年受資安威脅影響的頻繁程度位居<strong class="text-slate-900">全球第四、亞太第一</strong>。隨著企業對雲端應用與即時連線的依賴日深，一次的網路異常、WiFi 斷線或資安漏洞，造成的營運損失往往遠超過設備更新成本。
+        </p>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed text-left sm:text-center">
+          趁年度 IT 規劃之際，讓 <strong class="text-slate-900">Zyxel</strong> 帶您從基礎盤點、資安防護到無線與骨幹效能，一次檢視今年的網路預算該花在哪。
+        </p>
+      </div>
+
+      <hr class="border-slate-200" />
+
+      <!-- 區塊二 -->
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          別讓網路架構的缺口，成為企業營運的隱憂
+        </h3>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed text-left sm:text-center">
+          面對多項營運需求與有限的 IT 預算，企業容易優先投入前端應用，而延後處理老舊設備汰換、韌體更新或網段隔離。然而，多數資安與斷線事件都源自事先沒發現的小缺口——若等到異常發生或遭遇稽核時才著手改善，恐難以即時因應。
+        </p>
+      </div>
+
+      <hr class="border-slate-200" />
+
+      <!-- 區塊三：三大核心檢核重點 -->
+      <div class="space-y-5">
+        <div class="text-center">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            2027 企業網路健檢：三大核心檢核重點
+          </h3>
+          <p class="text-slate-500 text-sm mt-1">
+            從資安防護、傳輸骨幹到雲端維運，全面檢視既有架構是否足以因應未來挑戰。
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 01 -->
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-base">01｜落實基礎盤點與資安防護</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                掌握設備生命週期 EOL、預設密碼更換、韌體版本一致性與 VLAN 網段隔離，將資安與單點故障風險擋在第一線。
+              </p>
+              <p class="text-sm text-blue-700 mt-1.5 font-medium">
+                <span class="font-bold">檢核重點：</span>關鍵設備是否有備援？員工、訪客與 IoT 設備是否已完全隔離？
+              </p>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-base">02｜優化無線與有線傳輸骨幹</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                從訊號覆蓋、尖峰負載到 PoE 供電餘裕與 10G／25G 骨幹頻寬，確保未來 3 年的擴充需求不會卡在頻寬瓶頸。
+              </p>
+              <p class="text-sm text-blue-700 mt-1.5 font-medium">
+                <span class="font-bold">檢核重點：</span>WiFi 7 AP 是否已搭配 Multi-Gig 上行？PoE 供電是否保留 20% 以上餘裕？
+              </p>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-base">03｜建立可追溯的自動化維運</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                透過 Nebula 雲端平台統一管理多據點設備，落實離線告警、設定檔備份、變更紀錄與到期提醒，大幅縮短排障時間。
+              </p>
+              <p class="text-sm text-blue-700 mt-1.5 font-medium">
+                <span class="font-bold">檢核重點：</span>設備離線時是否能在 10 分鐘內收到通知？所有據點能否遠端集中管理？
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部跳轉按鈕 -->
+      <div class="pt-2 text-center">
+        <a href="#checklistStart"
+          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-sm hover:shadow transition">
+          開始進行 25 題自我健檢 ↓
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. 藍底清單開場橫幅（#checklistStart） -->
+    <section id="checklistStart" class="bg-blue-600 text-white rounded-3xl p-6 sm:p-8 shadow-sm scroll-mt-24">
+      <p class="text-xs font-bold tracking-wider text-blue-100 uppercase mb-1.5">5 大面向 × 25 個問題</p>
+      <h2 class="text-xl sm:text-2xl font-bold mb-2.5 tracking-tight">開工前問自己一次，就知道今年的網路預算該花在哪</h2>
+      <p class="text-blue-50 text-sm sm:text-base leading-relaxed">
+        逐題回答，做到的勾「<strong class="text-white">是</strong>」（得 1 分），沒做到或不確定的勾「<strong class="text-white">否</strong>」。全部填寫完成並留下聯絡資訊後，系統將立即為您產生<strong class="text-white">專屬健檢分析與改善建議</strong>，並提供兩份 2027 解決方案指南線上領取連結。
       </p>
     </section>
 
-    <!-- Checklist Container -->
+    <!-- 4. 五大面向共 25 題容器（由 JS 動態渲染） -->
     <div id="checklistContainer" class="space-y-6"></div>
 
-    <!-- Lead Form -->
-    <section id="formSection" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">取得完整健檢分析與改善建議</h2>
-      <p class="text-sm text-slate-500 mb-6">填寫以下 4 項基本資料，送出後即可立即查看評分結果與兩份 2027 解決方案指南。</p>
+    <!-- 5. 精簡 4 欄聯絡資料表單 -->
+    <section id="formSection" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm scroll-mt-24">
+      <div class="mb-6">
+        <span class="inline-block text-xs font-bold tracking-wider text-blue-600 uppercase mb-1">最後一步</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">取得完整健檢分析與改善建議</h2>
+        <p class="text-sm text-slate-500 mt-1">填寫以下 4 項基本資料，送出後即可立即查看評分結果與兩份 2027 解決方案指南。</p>
+      </div>
 
-      <form id="healthCheckForm" class="space-y-4">
+      <form id="healthCheckForm" class="space-y-5" novalidate>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="company" class="block text-sm font-medium text-slate-700 mb-1">公司名稱 <span class="text-red-500">*</span></label>
+            <label for="company" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              公司名稱 <span class="text-rose-500">*</span>
+            </label>
             <input id="company" name="company" type="text" required placeholder="請輸入公司名稱"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-600 transition" />
           </div>
           <div>
-            <label for="name" class="block text-sm font-medium text-slate-700 mb-1">姓名 <span class="text-red-500">*</span></label>
+            <label for="name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              姓名 <span class="text-rose-500">*</span>
+            </label>
             <input id="name" name="name" type="text" required placeholder="請輸入您的姓名"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-600 transition" />
           </div>
           <div>
-            <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email <span class="text-red-500">*</span></label>
+            <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Email <span class="text-rose-500">*</span>
+            </label>
             <input id="email" name="email" type="email" required placeholder="example@company.com"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-600 transition" />
           </div>
           <div>
-            <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">聯絡電話 <span class="text-red-500">*</span></label>
+            <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              聯絡電話 <span class="text-rose-500">*</span>
+            </label>
             <input id="phone" name="phone" type="tel" required placeholder="請輸入手機或公司分機"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-600 transition" />
           </div>
         </div>
 
-        <p id="formError" class="text-sm text-red-600 hidden"></p>
+        <div id="formError" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"></div>
 
-        <div class="pt-2">
+        <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-xs text-slate-400">
+            此為對話框預覽版，送出後將直接於本機產生分析報告，不會傳送資料至外部網址。
+          </p>
           <button id="submitBtn" type="submit"
-            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-sm transition cursor-pointer">
+            class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-sm transition cursor-pointer shrink-0">
             送出並查看健檢報告
           </button>
         </div>
       </form>
     </section>
 
-    <!-- Results Section -->
-    <section id="resultSection" class="hidden fade-in space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+    <!-- 6. 健檢結果報告區塊（送出表單後顯示） -->
+    <section id="resultSection" class="hidden fade-in space-y-6 scroll-mt-24">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
           <div>
-            <span class="text-xs font-semibold tracking-wider text-blue-600 uppercase">健檢分析報告</span>
+            <span class="text-xs font-bold tracking-wider text-blue-600 uppercase">健檢分析報告</span>
             <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" id="resultTitle">您的企業網路健檢結果</h2>
-            <p class="text-slate-600 text-sm mt-1" id="resultMeta"></p>
+            <p class="text-slate-500 text-sm mt-1" id="resultMeta"></p>
           </div>
-          <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3">
+          <div class="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 shrink-0">
             <div class="text-right">
-              <div class="text-xs text-slate-500">總分（滿分 25）</div>
-              <div id="resultLevelBadge" class="text-sm font-bold text-blue-700"></div>
+              <div class="text-xs text-slate-500 font-medium">總分（滿分 25）</div>
+              <div id="resultLevelBadge" class="text-sm font-bold text-blue-700 mt-0.5"></div>
             </div>
-            <div id="resultScoreBig" class="text-4xl font-extrabold text-slate-900">0</div>
+            <div id="resultScoreBig" class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">0</div>
           </div>
         </div>
 
-        <div id="resultAdviceBox" class="rounded-xl p-4 bg-blue-50 border border-blue-100 text-slate-800 text-sm sm:text-base mb-6"></div>
+        <div id="resultAdviceBox" class="rounded-2xl p-4 sm:p-5 border text-sm sm:text-base mb-6 leading-relaxed"></div>
 
-        <!-- Category Score Bars -->
-        <h3 class="text-base font-bold text-slate-900 mb-3">五大面向得分分布</h3>
-        <div id="categoryBars" class="space-y-3 mb-6"></div>
+        <!-- A–E 五大面向得分長條圖 -->
+        <h3 class="text-base font-bold text-slate-900 mb-4">五大面向得分分布</h3>
+        <div id="categoryBars" class="space-y-4 mb-6"></div>
 
-        <!-- Action Buttons -->
+        <!-- 操作按鈕 -->
         <div class="flex flex-wrap gap-3 pt-2">
           <button type="button" id="copySummaryBtn"
-            class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer">
+            class="px-6 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer">
             一鍵複製健檢摘要
           </button>
           <button type="button" id="resetBtn"
-            class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            class="px-6 py-2.5 rounded-full border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition cursor-pointer">
             重新填寫
           </button>
         </div>
-        <p id="copyToast" class="text-xs text-emerald-600 font-medium mt-2 hidden">已複製健檢摘要到剪貼簿！</p>
+        <p id="copyToast" class="text-xs text-emerald-600 font-semibold mt-3 hidden">已複製健檢摘要到剪貼簿！</p>
       </div>
 
-      <!-- 2027 Solutions Guide Cards -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-        <h3 class="text-xl font-bold text-slate-900 mb-2">領取 2027 解決方案指南</h3>
-        <p class="text-sm text-slate-500 mb-5">點擊下方按鈕即可於新分頁開啟線上完整版指南。</p>
+      <!-- 兩份 2027 解決方案指南卡片 -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h3 class="text-xl font-bold text-slate-900 mb-1.5">領取 2027 解決方案指南</h3>
+        <p class="text-sm text-slate-500 mb-5">點擊下方卡片即可於新分頁開啟線上完整版指南。</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <a href="https://lihi1.me/mYDPv" target="_blank" rel="noopener noreferrer"
-            class="group flex flex-col justify-between p-5 rounded-2xl border border-slate-200 hover:border-blue-400 hover:shadow-md bg-slate-50/70 transition">
+            class="group flex flex-col justify-between p-6 rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md bg-slate-50/70 transition">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 mb-2">ENTERPRISE WIRELESS / 2027</span>
-              <h4 class="text-lg font-bold text-slate-900 group-hover:text-blue-700 transition">兆勤無線解決方案指南</h4>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-3">
+                ENTERPRISE WIRELESS / 2027
+              </span>
+              <h4 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition">
+                兆勤無線解決方案指南
+              </h4>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                 涵蓋 WiFi 7 WBE 系列、防火牆直控 AP、Nebula 雲端管理與 7 大垂直場景規劃重點。
               </p>
             </div>
-            <span class="mt-4 inline-flex items-center text-sm font-semibold text-blue-600 group-hover:translate-x-0.5 transition">
+            <span class="mt-5 inline-flex items-center text-sm font-bold text-blue-600 group-hover:translate-x-0.5 transition">
               開啟線上指南 →
             </span>
           </a>
 
           <a href="https://lihi1.me/xCyPS" target="_blank" rel="noopener noreferrer"
-            class="group flex flex-col justify-between p-5 rounded-2xl border border-slate-200 hover:border-blue-400 hover:shadow-md bg-slate-50/70 transition">
+            class="group flex flex-col justify-between p-6 rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md bg-slate-50/70 transition">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-white mb-2">ENTERPRISE SECURITY / 2027</span>
-              <h4 class="text-lg font-bold text-slate-900 group-hover:text-blue-700 transition">企業資安解決方案指南</h4>
-              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white mb-3">
+                ENTERPRISE SECURITY / 2027
+              </span>
+              <h4 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition">
+                企業資安解決方案指南
+              </h4>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                 完整收錄 UTM 全方位防護、AI SecuPilot 洞察、VPN 安全存取與 SD-WAN 廣域優化。
               </p>
             </div>
-            <span class="mt-4 inline-flex items-center text-sm font-semibold text-blue-600 group-hover:translate-x-0.5 transition">
+            <span class="mt-5 inline-flex items-center text-sm font-bold text-blue-600 group-hover:translate-x-0.5 transition">
               開啟線上指南 →
             </span>
           </a>
@@ -167,15 +311,13 @@
       </div>
     </section>
 
-    <footer class="text-center text-xs text-slate-400 pb-6">
-      © 2027 Zyxel Networks Taiwan｜兆勤科技股份有限公司
+    <footer class="text-center text-xs text-slate-400 pt-2 pb-6">
+      © 2027 Zyxel Networks Taiwan
     </footer>
   </main>
 
   <script>
-    // Google Apps Script Webhook 網址
-    const EXCEL_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxsgJzKYJs6ZzT85LVmB6Pqhk6-yBKfFZe6vJIEp-VWILOYkvjmIkK7k3Kk-3wgIkpcPA/exec";
-
+    // 五大面向 × 25 道正向健檢題目與解答
     const categories = [
       {
         id: "A",
@@ -221,8 +363,8 @@
         subtitle: "使用者對網路的抱怨，八成來自 WiFi。",
         questions: [
           { num: 11, text: "您知道哪些區域的 WiFi 訊號較弱嗎？有改善計畫嗎？" },
-          { num: 12, text: "尖峰時段，會不會有 AP 的連線數長期過載？" },
-          { num: 13, text: "相鄰 AP 的頻道與功率設定，會不會互相干擾？" },
+          { num: 12, text: "尖峰時段，各 AP 的連線數是否都能維持正常、沒有長期過載？" },
+          { num: 13, text: "相鄰 AP 的頻道與功率設定，是否已避開互相干擾？" },
           { num: 14, text: "訪客 WiFi 是否與內網隔離？有使用條款或認證頁嗎？" },
           { num: 15, text: "AP 的世代與上行頻寬匹配嗎？例如 WiFi 7 AP 是否已搭配 Multi-Gig 上行？" }
         ],
@@ -240,8 +382,8 @@
         subtitle: "WiFi 再快，也要背後的交換器、供電和骨幹撐得住。",
         questions: [
           { num: 16, text: "PoE 交換器的供電預算，還有擴充的餘裕嗎？" },
-          { num: 17, text: "上行埠的頻寬，會不會長期滿載？" },
-          { num: 18, text: "網路是否有迴圈或大量錯誤封包？STP 是否已啟用？" },
+          { num: 17, text: "上行埠的頻寬使用率是否正常，沒有長期滿載（尖峰低於 70%）？" },
+          { num: 18, text: "網路是否已啟用 STP，且沒有迴圈或大量錯誤封包？" },
           { num: 19, text: "機櫃的線路與埠位，都有清楚標示嗎？" },
           { num: 20, text: "核心與匯聚層的頻寬，撐得住未來 3 年的需求嗎（10G／25G）？" }
         ],
@@ -262,7 +404,7 @@
           { num: 22, text: "設定變更有紀錄嗎？能回溯是誰、何時、改了什麼嗎？" },
           { num: 23, text: "設定檔有定期備份嗎？" },
           { num: 24, text: "授權與保固的到期日，有統一清單與到期提醒嗎？" },
-          { num: 25, text: "多個據點能遠端管理嗎？還是每次都要派人到現場？" }
+          { num: 25, text: "多個據點是否都能透過遠端集中管理，不需每次派人到現場？" }
         ],
         answers: [
           { q: "Q21 告警流程", desc: "設定告警通知對象與處理時限，寫下升級聯繫窗口。", std: "每個告警都有人接、有時限、有升級窗口" },
@@ -274,38 +416,46 @@
       }
     ];
 
-    const state = {}; // Q1..Q25 => "是" | "否"
+    // 作答狀態：Q1..Q25 => "是" | "否"
+    const state = {};
+    let latestSummaryText = "";
 
+    // 渲染五大面向與 25 題卡片
     function renderChecklist() {
       const container = document.getElementById("checklistContainer");
       container.innerHTML = "";
+
       categories.forEach(cat => {
         const card = document.createElement("section");
-        card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm";
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm";
 
         const header = `
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
-              <h3 class="text-lg font-bold text-slate-900">${cat.title}</h3>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">${cat.title}</h3>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${cat.subtitle}</p>
             </div>
-            <span id="catScore_${cat.id}" class="self-start sm:self-center text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">0 / 5 分</span>
+            <span id="catScore_${cat.id}" class="self-start sm:self-center text-xs font-bold px-3.5 py-1 rounded-full bg-slate-100 text-slate-700">
+              0 / 5 分
+            </span>
           </div>
         `;
 
         const questionsHtml = cat.questions.map(q => `
-          <div class="py-3.5 border-b border-slate-100 last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-2.5 text-sm sm:text-base text-slate-800">
-              <span class="shrink-0 w-6 h-6 rounded-md bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center mt-0.5">${q.num}</span>
-              <span>${q.text}</span>
+          <div class="py-4 border-b border-slate-100 last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3 text-sm sm:text-base text-slate-800 pr-2">
+              <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center mt-0.5">
+                ${q.num}
+              </span>
+              <span class="leading-relaxed">${q.text}</span>
             </div>
-            <div class="flex items-center gap-2 shrink-0 pl-8 sm:pl-0">
+            <div class="flex items-center gap-2 shrink-0 pl-10 sm:pl-0" role="group" aria-label="第 ${q.num} 題">
               <button type="button" data-q="Q${q.num}" data-val="是"
-                class="ans-btn px-4 py-1.5 rounded-lg border text-sm font-medium transition cursor-pointer border-slate-300 text-slate-600 hover:bg-slate-50">
+                class="ans-btn px-5 py-2 rounded-xl border text-sm font-semibold transition cursor-pointer border-slate-300 text-slate-600 bg-white hover:border-blue-400 hover:text-blue-600">
                 是
               </button>
               <button type="button" data-q="Q${q.num}" data-val="否"
-                class="ans-btn px-4 py-1.5 rounded-lg border text-sm font-medium transition cursor-pointer border-slate-300 text-slate-600 hover:bg-slate-50">
+                class="ans-btn px-5 py-2 rounded-xl border text-sm font-semibold transition cursor-pointer border-slate-300 text-slate-600 bg-white hover:border-slate-500 hover:text-slate-900">
                 否
               </button>
             </div>
@@ -313,17 +463,17 @@
         `).join("");
 
         const answersHtml = `
-          <details class="mt-4 group rounded-xl border border-slate-200 bg-slate-50/70">
-            <summary class="px-4 py-2.5 text-sm font-semibold text-blue-700 cursor-pointer flex items-center justify-between select-none">
+          <details class="mt-4 group rounded-2xl border border-slate-200 bg-slate-50/80 overflow-hidden">
+            <summary class="px-5 py-3 text-sm font-semibold text-blue-600 hover:bg-slate-100/80 cursor-pointer flex items-center justify-between select-none transition">
               <span>查看 ${cat.id} 組解答：怎麼檢查</span>
-              <span class="text-xs transition group-open:rotate-180">▼</span>
+              <span class="text-xs transition-transform duration-200 group-open:rotate-180">▼</span>
             </summary>
-            <div class="px-4 pb-4 pt-2 space-y-2.5 border-t border-slate-200/70 text-xs sm:text-sm">
+            <div class="px-5 pb-5 pt-3 space-y-2.5 border-t border-slate-200/70 text-xs sm:text-sm">
               ${cat.answers.map(a => `
-                <div class="bg-white rounded-lg p-3 border border-slate-200/70">
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200/80">
                   <div class="font-bold text-slate-900">${a.q}</div>
-                  <p class="text-slate-600 mt-0.5">${a.desc}</p>
-                  <div class="text-emerald-700 font-medium mt-1">✓ 合格標準：${a.std}</div>
+                  <p class="text-slate-600 mt-1 leading-relaxed">${a.desc}</p>
+                  <div class="text-emerald-700 font-semibold mt-1.5">✓ 合格標準：${a.std}</div>
                 </div>
               `).join("")}
             </div>
@@ -349,12 +499,12 @@
       document.querySelectorAll(`.ans-btn[data-q="${qKey}"]`).forEach(btn => {
         if (btn.dataset.val === val) {
           if (val === "是") {
-            btn.className = "ans-btn px-4 py-1.5 rounded-lg border text-sm font-semibold transition cursor-pointer bg-blue-600 border-blue-600 text-white shadow-sm";
+            btn.className = "ans-btn px-5 py-2 rounded-xl border text-sm font-semibold transition cursor-pointer bg-blue-600 border-blue-600 text-white shadow-sm";
           } else {
-            btn.className = "ans-btn px-4 py-1.5 rounded-lg border text-sm font-semibold transition cursor-pointer bg-slate-800 border-slate-800 text-white shadow-sm";
+            btn.className = "ans-btn px-5 py-2 rounded-xl border text-sm font-semibold transition cursor-pointer bg-slate-900 border-slate-900 text-white shadow-sm";
           }
         } else {
-          btn.className = "ans-btn px-4 py-1.5 rounded-lg border text-sm font-medium transition cursor-pointer border-slate-300 text-slate-600 hover:bg-slate-50";
+          btn.className = "ans-btn px-5 py-2 rounded-xl border text-sm font-semibold transition cursor-pointer border-slate-300 text-slate-600 bg-white hover:bg-slate-50";
         }
       });
     }
@@ -408,9 +558,8 @@
       });
     }
 
-    let latestSummaryText = "";
-
-    document.getElementById("healthCheckForm").addEventListener("submit", async (e) => {
+    // 表單送出（本機預覽模式，直接顯示報告）
+    document.getElementById("healthCheckForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const errEl = document.getElementById("formError");
       errEl.classList.add("hidden");
@@ -419,6 +568,7 @@
       if (answeredCount < 25) {
         errEl.textContent = `您還有 ${25 - answeredCount} 題尚未填答，請先完成全部 25 題後再送出。`;
         errEl.classList.remove("hidden");
+        errEl.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
 
@@ -427,51 +577,22 @@
       const email = document.getElementById("email").value.trim();
       const phone = document.getElementById("phone").value.trim();
 
+      if (!company || !name || !email || !phone) {
+        errEl.textContent = "請完整填寫公司名稱、姓名、Email 與聯絡電話。";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
       const { scores, total } = getScores();
       const levelInfo = getLevelInfo(total);
 
-      const answersPayload = {};
-      for (let i = 1; i <= 25; i++) {
-        answersPayload[`Q${i}`] = state[`Q${i}`] || "否";
-      }
-
-      const payload = {
-        company,
-        name,
-        email,
-        phone,
-        totalScore: total,
-        level: levelInfo.level,
-        scores,
-        answers: answersPayload
-      };
-
-      const submitBtn = document.getElementById("submitBtn");
-      submitBtn.disabled = true;
-      submitBtn.textContent = "資料送出中...";
-
-      try {
-        await fetch(EXCEL_WEBHOOK_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-      } catch (err) {
-        console.warn("Webhook error:", err);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "送出並查看健檢報告";
-      }
-
-      // Render Results
       document.getElementById("resultTitle").textContent = `${company}｜企業網路健檢結果`;
       document.getElementById("resultMeta").textContent = `填寫人：${name}（${email}｜${phone}）`;
       document.getElementById("resultScoreBig").textContent = total;
       document.getElementById("resultLevelBadge").textContent = levelInfo.level;
 
       const adviceBox = document.getElementById("resultAdviceBox");
-      adviceBox.className = `rounded-xl p-4 border text-sm sm:text-base mb-6 ${levelInfo.color}`;
+      adviceBox.className = `rounded-2xl p-4 sm:p-5 border text-sm sm:text-base mb-6 leading-relaxed ${levelInfo.color}`;
       adviceBox.innerHTML = `<strong>評估建議（${levelInfo.level}）：</strong>${levelInfo.advice}`;
 
       const barsContainer = document.getElementById("categoryBars");
@@ -481,19 +602,25 @@
         const barColor = sc >= 4 ? "bg-emerald-500" : sc >= 2 ? "bg-amber-500" : "bg-rose-500";
         return `
           <div>
-            <div class="flex justify-between text-xs sm:text-sm font-medium text-slate-700 mb-1">
+            <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
               <span>${cat.title}</span>
               <span>${sc} / 5 分</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full bar-fill" style="width: 0%;" data-target="${pct}%"></div>
             </div>
           </div>
         `;
       }).join("");
 
+      requestAnimationFrame(() => {
+        document.querySelectorAll("#categoryBars .bar-fill").forEach(el => {
+          el.style.width = el.dataset.target;
+        });
+      });
+
       latestSummaryText = [
-        `【2027 企業網路健檢摘要】`,
+        `【Zyxel Networks｜Nebula 2027 企業網路健檢摘要】`,
         `公司名稱：${company}`,
         `聯絡人：${name}（${phone} / ${email}）`,
         `總分：${total} / 25（${levelInfo.level}）`,
@@ -505,29 +632,45 @@
 
       const resultSection = document.getElementById("resultSection");
       resultSection.classList.remove("hidden");
-      resultSection.scrollIntoView({ behavior: "smooth" });
+      resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+    // 一鍵複製健檢摘要（採用 execCommand 確保於預覽視窗正常運作）
     document.getElementById("copySummaryBtn").addEventListener("click", () => {
-      navigator.clipboard.writeText(latestSummaryText).then(() => {
+      if (!latestSummaryText) return;
+      const textarea = document.createElement("textarea");
+      textarea.value = latestSummaryText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
         const toast = document.getElementById("copyToast");
         toast.classList.remove("hidden");
         setTimeout(() => toast.classList.add("hidden"), 2500);
-      });
+      } catch (err) {
+        console.warn("複製失敗:", err);
+      }
+      document.body.removeChild(textarea);
     });
 
+    // 重新填寫
     document.getElementById("resetBtn").addEventListener("click", () => {
       Object.keys(state).forEach(k => delete state[k]);
       document.getElementById("healthCheckForm").reset();
+      document.getElementById("formError").classList.add("hidden");
       document.getElementById("resultSection").classList.add("hidden");
       document.querySelectorAll(".ans-btn").forEach(btn => {
-        btn.className = "ans-btn px-4 py-1.5 rounded-lg border text-sm font-medium transition cursor-pointer border-slate-300 text-slate-600 hover:bg-slate-50";
+        btn.className = "ans-btn px-5 py-2 rounded-xl border text-sm font-semibold transition cursor-pointer border-slate-300 text-slate-600 bg-white hover:bg-slate-50";
       });
       updateStats();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    // 初始化渲染
     renderChecklist();
+    updateStats();
   </script>
 </body>
 </html>
