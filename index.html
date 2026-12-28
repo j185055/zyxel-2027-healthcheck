@@ -141,7 +141,7 @@
       <p class="text-xs font-semibold tracking-wider text-[#64be00] uppercase mb-1">5 大面向 × 25 個問題</p>
       <h2 class="text-xl sm:text-2xl font-bold mb-2">開工前問自己一次，就知道今年的網路預算該花在哪</h2>
       <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-        逐題回答，做到的勾「<strong class="text-white">是</strong>」（得 1 分），沒做到或不確定的勾「<strong class="text-white">否</strong>」。全部填寫完成並留下聯絡資訊後，系統將立即為您產生<strong class="text-white">專屬健檢分析與改善建議</strong>，並提供兩份 2027 解決方案指南線上領取連結。
+        逐題回答，做到的勾「<strong class="text-white">是</strong>」（得 1 分），沒做到或不確定的勾「<strong class="text-white">否</strong>」。全部填寫完成並留下聯絡資訊後，系統將依您的作答結果即時產生<strong class="text-white">弱項分析與專屬改善建議</strong>，並提供兩份 2027 解決方案指南線上領取連結。
       </p>
     </section>
 
@@ -151,7 +151,7 @@
     <!-- Lead Form -->
     <section id="formSection" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
       <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">取得完整健檢分析與改善建議</h2>
-      <p class="text-sm text-slate-500 mb-6">填寫以下 4 項基本資料，送出後即可立即查看評分結果與兩份 2027 解決方案指南。</p>
+      <p class="text-sm text-slate-500 mb-6">填寫以下 4 項基本資料，送出後即可立即查看評分結果、待改善項目檢查步驟與兩份 2027 解決方案指南。</p>
 
       <form id="healthCheckForm" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -210,10 +210,17 @@
 
         <!-- Category Score Bars -->
         <h3 class="text-base font-bold text-slate-900 mb-3">五大面向得分分布</h3>
-        <div id="categoryBars" class="space-y-3 mb-6"></div>
+        <div id="categoryBars" class="space-y-3 mb-8"></div>
+
+        <!-- Actionable Weak Items List (Dynamic from "否" answers) -->
+        <div id="weakItemsSection" class="mb-6">
+          <h3 class="text-base font-bold text-slate-900 mb-1">待改善項目與對應檢查建議</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mb-3" id="weakItemsSubtitle"></p>
+          <div id="weakItemsList" class="space-y-2.5"></div>
+        </div>
 
         <!-- Action Buttons -->
-        <div class="flex flex-wrap gap-3 pt-2">
+        <div class="flex flex-wrap gap-3 pt-2 border-t border-slate-100">
           <button type="button" id="copySummaryBtn"
             class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer">
             一鍵複製健檢摘要
@@ -234,7 +241,10 @@
           <a href="https://lihi1.me/mYDPv" target="_blank" rel="noopener noreferrer"
             class="group flex flex-col justify-between p-5 rounded-2xl border border-slate-200 hover:border-[#64be00] hover:shadow-md bg-slate-50/70 transition">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 mb-2">ENTERPRISE WIRELESS / 2027</span>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">ENTERPRISE WIRELESS / 2027</span>
+                <span id="badgeWirelessRec" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-[#64be00] text-white">優先推薦</span>
+              </div>
               <h4 class="text-lg font-bold text-slate-900 group-hover:text-[#3e7600] transition">兆勤無線解決方案指南</h4>
               <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
                 涵蓋 WiFi 7 WBE 系列、防火牆直控 AP、Nebula 雲端管理與 7 大垂直場景規劃重點。
@@ -248,7 +258,10 @@
           <a href="https://lihi1.me/xCyPS" target="_blank" rel="noopener noreferrer"
             class="group flex flex-col justify-between p-5 rounded-2xl border border-slate-200 hover:border-[#64be00] hover:shadow-md bg-slate-50/70 transition">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-white mb-2">ENTERPRISE SECURITY / 2027</span>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-white">ENTERPRISE SECURITY / 2027</span>
+                <span id="badgeSecurityRec" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-[#64be00] text-white">優先推薦</span>
+              </div>
               <h4 class="text-lg font-bold text-slate-900 group-hover:text-[#3e7600] transition">企業資安解決方案指南</h4>
               <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
                 完整收錄 UTM 全方位防護、AI SecuPilot 洞察、VPN 安全存取與 SD-WAN 廣域優化。
@@ -275,6 +288,7 @@
     const categories = [
       {
         id: "A",
+        shortName: "A 設備盤點與生命週期",
         title: "A｜設備盤點與生命週期",
         subtitle: "先知道自己有什麼，才知道今年該換什麼、該補什麼。",
         questions: [
@@ -285,15 +299,16 @@
           { num: 5, text: "今年的擴點、搬遷、新增座位，網路需求已經列入預算了嗎？" }
         ],
         answers: [
-          { q: "Q1 設備清冊", desc: "登入 Nebula 匯出型號、序號與上線狀態，並補登未納管設備。", std: "每台設備都查得到型號、序號、位置與負責人" },
-          { q: "Q2 離線通知", desc: "在 Nebula 開啟設備離線通知並指定兩人以上接收，實測確認。", std: "離線 10 分鐘內有人收到通知並開始處理" },
-          { q: "Q3 停產對照", desc: "對照 Zyxel EOL 公告；常見替換：GS1900 → GS1915v2（48 埠改用 GS1920-48v2）、XS1930 → XS1935。", std: "停產設備都有替換機種與預定汰換時間" },
-          { q: "Q4 單點盤點", desc: "畫出核心設備連接關係圖，盤點單點故障風險並準備備品或備援。", std: "關鍵設備都有備品、雙機或第二條線路" },
-          { q: "Q5 年度異動", desc: "年初與總務確認擴點、搬遷、新增座位計畫，換算埠數與 PoE 瓦數。", std: "已知的異動都有對應的網路預算" }
+          { num: 1, q: "Q1 設備清冊", desc: "登入 Nebula 匯出型號、序號與上線狀態，並補登未納管設備。", std: "每台設備都查得到型號、序號、位置與負責人" },
+          { num: 2, q: "Q2 離線通知", desc: "在 Nebula 開啟設備離線通知並指定兩人以上接收，實測確認。", std: "離線 10 分鐘內有人收到通知並開始處理" },
+          { num: 3, q: "Q3 停產對照", desc: "對照 Zyxel EOL 公告；常見替換：GS1900 → GS1915v2（48 埠改用 GS1920-48v2）、XS1930 → XS1935。", std: "停產設備都有替換機種與預定汰換時間" },
+          { num: 4, q: "Q4 單點盤點", desc: "畫出核心設備連接關係圖，盤點單點故障風險並準備備品或備援。", std: "關鍵設備都有備品、雙機或第二條線路" },
+          { num: 5, q: "Q5 年度異動", desc: "年初與總務確認擴點、搬遷、新增座位計畫，換算埠數與 PoE 瓦數。", std: "已知的異動都有對應的網路預算" }
         ]
       },
       {
         id: "B",
+        shortName: "B 韌體與資安",
         title: "B｜韌體與資安",
         subtitle: "多數資安事件不是被高手攻破，而是舊韌體、預設密碼和沒人管的帳號。",
         questions: [
@@ -304,15 +319,16 @@
           { num: 10, text: "員工、訪客與 IoT 設備，是否分屬不同網段（VLAN）？" }
         ],
         answers: [
-          { q: "Q6 韌體版本", desc: "在 Nebula 韌體管理頁檢查所有版本，排程於離峰時段統一更新。", std: "所有設備都是建議版本，同型號版本一致" },
-          { q: "Q7 管理帳號", desc: "刪除共用與不明帳號，單機設備逐台確認已更換預設密碼。", std: "沒有預設密碼、沒有共用帳號" },
-          { q: "Q8 資安授權", desc: "查看 Nebula 授權到期日，標出 90 天內到期項目提早續約。", std: "所有資安服務都在有效期內" },
-          { q: "Q9 VPN 帳號", desc: "匯出 VPN 清單對照人事名單，停用離職或 90 天未登入帳號。", std: "每季清理一次，離職帳號當天停用" },
-          { q: "Q10 網段隔離", desc: "檢查 SSID 綁定的 VLAN 與交換器埠，將攝影機、門禁等設備獨立網段。", std: "員工／訪客／IoT 至少分成三個網段" }
+          { num: 6, q: "Q6 韌體版本", desc: "在 Nebula 韌體管理頁檢查所有版本，排程於離峰時段統一更新。", std: "所有設備都是建議版本，同型號版本一致" },
+          { num: 7, q: "Q7 管理帳號", desc: "刪除共用與不明帳號，單機設備逐台確認已更換預設密碼。", std: "沒有預設密碼、沒有共用帳號" },
+          { num: 8, q: "Q8 資安授權", desc: "查看 Nebula 授權到期日，標出 90 天內到期項目提早續約。", std: "所有資安服務都在有效期內" },
+          { num: 9, q: "Q9 VPN 帳號", desc: "匯出 VPN 清單對照人事名單，停用離職或 90 天未登入帳號。", std: "每季清理一次，離職帳號當天停用" },
+          { num: 10, q: "Q10 網段隔離", desc: "檢查 SSID 綁定的 VLAN 與交換器埠，將攝影機、門禁等設備獨立網段。", std: "員工／訪客／IoT 至少分成三個網段" }
         ]
       },
       {
         id: "C",
+        shortName: "C 無線網路",
         title: "C｜無線網路",
         subtitle: "使用者對網路的抱怨，八成來自 WiFi。",
         questions: [
@@ -323,15 +339,16 @@
           { num: 15, text: "AP 的世代與上行頻寬匹配嗎？例如 WiFi 7 AP 是否已搭配 Multi-Gig 上行？" }
         ],
         answers: [
-          { q: "Q11 弱訊號區", desc: "彙整使用者回報位置，在 Nebula 查看該區 AP 訊號強度並規劃補強。", std: "主要工作區都有穩定訊號，弱區有改善計畫" },
-          { q: "Q12 連線負載", desc: "查看尖峰時段用戶端數趨勢，長期偏高區域評估加設 AP 或分流。", std: "尖峰時段沒有 AP 長期過載" },
-          { q: "Q13 頻道干擾", desc: "檢查各 AP 頻道分布，避免相鄰 AP 同頻道，必要時調降發射功率。", std: "相鄰 AP 不同頻道、功率適中" },
-          { q: "Q14 訪客網路", desc: "確認訪客 SSID 開啟隔離設定並實測無法存取內網，設定認證頁。", std: "訪客只能上網，有認證或使用條款" },
-          { q: "Q15 上行匹配", desc: "確認 WiFi 7 AP 搭配 Multi-Gig 埠，避免接在 1G 埠造成瓶頸。", std: "WiFi 6E/7 AP 都接在 2.5G 以上的埠" }
+          { num: 11, q: "Q11 弱訊號區", desc: "彙整使用者回報位置，在 Nebula 查看該區 AP 訊號強度並規劃補強。", std: "主要工作區都有穩定訊號，弱區有改善計畫" },
+          { num: 12, q: "Q12 連線負載", desc: "查看尖峰時段用戶端數趨勢，長期偏高區域評估加設 AP 或分流。", std: "尖峰時段沒有 AP 長期過載" },
+          { num: 13, q: "Q13 頻道干擾", desc: "檢查各 AP 頻道分布，避免相鄰 AP 同頻道，必要時調降發射功率。", std: "相鄰 AP 不同頻道、功率適中" },
+          { num: 14, q: "Q14 訪客網路", desc: "確認訪客 SSID 開啟隔離設定並實測無法存取內網，設定認證頁。", std: "訪客只能上網，有認證或使用條款" },
+          { num: 15, q: "Q15 上行匹配", desc: "確認 WiFi 7 AP 搭配 Multi-Gig 埠，避免接在 1G 埠造成瓶頸。", std: "WiFi 6E/7 AP 都接在 2.5G 以上的埠" }
         ]
       },
       {
         id: "D",
+        shortName: "D 有線與供電",
         title: "D｜有線與供電",
         subtitle: "WiFi 再快，也要背後的交換器、供電和骨幹撐得住。",
         questions: [
@@ -342,15 +359,16 @@
           { num: 20, text: "核心與匯聚層的頻寬，撐得住未來 3 年的需求嗎（10G／25G）？" }
         ],
         answers: [
-          { q: "Q16 PoE 預算", desc: "在 Nebula 確認已用瓦數加上今年預計新增設備瓦數。", std: "PoE 預算保留 20% 以上餘裕" },
-          { q: "Q17 上行流量", desc: "觀察尖峰流量趨勢，長期接近滿載就升級上行或啟用鏈路聚合。", std: "尖峰時段上行使用率低於 70%" },
-          { q: "Q18 迴圈與錯誤", desc: "確認所有交換器皆啟用 STP，錯誤封包持續增加的埠先查線材。", std: "STP 全面啟用，沒有持續增加的錯誤封包" },
-          { q: "Q19 線路標示", desc: "抽查機櫃線路兩端標籤，並同步更新 Nebula 埠位描述。", std: "抽查任一條線，都能對到兩端的位置" },
-          { q: "Q20 骨幹頻寬", desc: "估算未來 3 年流量成長，核心升級可評估 CX3800（10G／25G）。", std: "骨幹頻寬足以支撐 3 年內的成長" }
+          { num: 16, q: "Q16 PoE 預算", desc: "在 Nebula 確認已用瓦數加上今年預計新增設備瓦數。", std: "PoE 預算保留 20% 以上餘裕" },
+          { num: 17, q: "Q17 上行流量", desc: "觀察尖峰流量趨勢，長期接近滿載就升級上行或啟用鏈路聚合。", std: "尖峰時段上行使用率低於 70%" },
+          { num: 18, q: "Q18 迴圈與錯誤", desc: "確認所有交換器皆啟用 STP，錯誤封包持續增加的埠先查線材。", std: "STP 全面啟用，沒有持續增加的錯誤封包" },
+          { num: 19, q: "Q19 線路標示", desc: "抽查機櫃線路兩端標籤，並同步更新 Nebula 埠位描述。", std: "抽查任一條線，都能對到兩端的位置" },
+          { num: 20, q: "Q20 骨幹頻寬", desc: "估算未來 3 年流量成長，核心升級可評估 CX3800（10G／25G）。", std: "骨幹頻寬足以支撐 3 年內的成長" }
         ]
       },
       {
         id: "E",
+        shortName: "E 維運與管理",
         title: "E｜維運與管理",
         subtitle: "網路出事不可怕，可怕的是沒人知道、查不到原因、也回不去。",
         questions: [
@@ -361,11 +379,11 @@
           { num: 25, text: "多個據點是否都能透過遠端集中管理，不需每次派人到現場？" }
         ],
         answers: [
-          { q: "Q21 告警流程", desc: "設定告警通知對象與處理時限，寫下升級聯繫窗口。", std: "每個告警都有人接、有時限、有升級窗口" },
-          { q: "Q22 變更紀錄", desc: "確認每次修改都能查到人員與時間，出問題時先查最近變更。", std: "任何變更都能回溯到人與時間" },
-          { q: "Q23 設定備份", desc: "確認備份週期與存放位置，每半年試還原一次確認可用。", std: "有定期備份，而且還原測試過" },
-          { q: "Q24 到期管理", desc: "整理授權與硬體保固到期清單，設定到期前 90 天提醒。", std: "一份清單看得到所有到期日" },
-          { q: "Q25 遠端管理", desc: "盤點各據點是否已納入 Nebula，以同一帳號集中管理。", std: "所有據點都能遠端查看與設定" }
+          { num: 21, q: "Q21 告警流程", desc: "設定告警通知對象與處理時限，寫下升級聯繫窗口。", std: "每個告警都有人接、有時限、有升級窗口" },
+          { num: 22, q: "Q22 變更紀錄", desc: "確認每次修改都能查到人員與時間，出問題時先查最近變更。", std: "任何變更都能回溯到人與時間" },
+          { num: 23, q: "Q23 設定備份", desc: "確認備份週期與存放位置，每半年試還原一次確認可用。", std: "有定期備份，而且還原測試過" },
+          { num: 24, q: "Q24 到期管理", desc: "整理授權與硬體保固到期清單，設定到期前 90 天提醒。", std: "一份清單看得到所有到期日" },
+          { num: 25, q: "Q25 遠端管理", desc: "盤點各據點是否已納入 Nebula，以同一帳號集中管理。", std: "所有據點都能遠端查看與設定" }
         ]
       }
     ];
@@ -469,24 +487,39 @@
       return { scores, total };
     }
 
-    function getLevelInfo(total) {
+    // 動態依實際最低分面向產出個人化評估建議
+    function getLevelInfo(total, scores) {
+      const sorted = [...categories]
+        .map(cat => ({ id: cat.id, name: cat.shortName, score: scores[cat.id] }))
+        .sort((a, b) => a.score - b.score);
+      const lowestScore = sorted[0].score;
+      const weakNames = sorted.filter(item => item.score < 5 && item.score <= lowestScore + 1).slice(0, 2).map(item => `「${item.name}」`);
+      const weakText = weakNames.join("與");
+
+      if (total === 25) {
+        return {
+          level: "穩健",
+          advice: "恭喜！五大面向全數達標，您的企業網路基礎相當穩健。建議維持季度檢查，將今年的預算重點放在前瞻擴充與升級（如 WiFi 7 與 10G／25G 骨幹評估）。",
+          color: "bg-[#f2fbe6] border-[#d7f0b8] text-slate-900"
+        };
+      }
       if (total >= 21) {
         return {
           level: "穩健",
-          advice: "您的企業網路基礎相當穩健！建議維持季度檢查，將今年的預算重點放在擴充與升級（如 WiFi 7 與 10G／25G 骨幹評估）。",
+          advice: `您的企業網路基礎相當穩健！僅需留意${weakText}中的少數未達標項目（詳見下方清單），建議維持季度檢查，將預算重點放在擴充與升級。`,
           color: "bg-[#f2fbe6] border-[#d7f0b8] text-slate-900"
         };
       }
       if (total >= 13) {
         return {
           level: "需加強",
-          advice: "建議優先補齊「B 韌體與資安」與「E 維運與管理」兩大面向（多半調整設定即可大幅提升防護與效率），再進一步規劃設備汰換。",
+          advice: `依您的作答結果，建議優先補齊${weakText}等較低分面向（詳見下方勾「否」項目與檢查步驟），再進一步規劃年度設備汰換。`,
           color: "bg-amber-50 border-amber-200 text-amber-900"
         };
       }
       return {
         level: "建議完整盤點",
-        advice: "目前有多項關鍵風險尚未涵蓋，建議由 Zyxel 或經銷夥伴協助進行完整盤點，優先處理風險最高的資安、備援與核心架構項目。",
+        advice: `目前以${weakText}等面向的缺口最為明顯，建議由 Zyxel 或經銷夥伴協助進行完整盤點，並依下方「待改善項目清單」優先處理風險最高的項目。`,
         color: "bg-rose-50 border-rose-200 text-rose-900"
       };
     }
@@ -524,7 +557,7 @@
       const phone = document.getElementById("phone").value.trim();
 
       const { scores, total } = getScores();
-      const levelInfo = getLevelInfo(total);
+      const levelInfo = getLevelInfo(total, scores);
 
       const answersPayload = {};
       for (let i = 1; i <= 25; i++) {
@@ -588,6 +621,63 @@
         `;
       }).join("");
 
+      // 動態列出所有勾「否」的題目與對應檢查建議
+      const weakItems = [];
+      categories.forEach(cat => {
+        cat.questions.forEach(q => {
+          if (state[`Q${q.num}`] === "否") {
+            const ans = cat.answers.find(a => a.num === q.num);
+            weakItems.push({
+              catId: cat.id,
+              catName: cat.shortName,
+              num: q.num,
+              qText: q.text,
+              desc: ans ? ans.desc : "",
+              std: ans ? ans.std : ""
+            });
+          }
+        });
+      });
+
+      const weakSubtitle = document.getElementById("weakItemsSubtitle");
+      const weakListEl = document.getElementById("weakItemsList");
+
+      if (weakItems.length === 0) {
+        weakSubtitle.textContent = "太棒了！您目前 25 題全數達標，沒有需要立即補強的缺口。";
+        weakListEl.innerHTML = `
+          <div class="rounded-xl p-4 bg-[#f2fbe6] border border-[#d7f0b8] text-sm text-[#3e7600] font-medium">
+            ✓ 所有檢核項目皆已符合合格標準，建議每季定期複查一次即可。
+          </div>
+        `;
+      } else {
+        weakSubtitle.textContent = `系統已自動整理您勾選「否」的 ${weakItems.length} 個項目，並附上對應的檢查步驟與合格標準：`;
+        weakListEl.innerHTML = weakItems.map(item => `
+          <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs font-bold">Q${item.num}</span>
+              <span class="text-xs font-semibold text-slate-500">${item.catName}</span>
+            </div>
+            <div class="font-bold text-slate-900">${item.qText}</div>
+            <p class="text-slate-600 mt-1"><strong class="text-slate-800">怎麼檢查：</strong>${item.desc}</p>
+            <div class="text-[#3e7600] font-medium mt-1">✓ 合格標準：${item.std}</div>
+          </div>
+        `).join("");
+      }
+
+      // 指南卡片智慧推薦標籤
+      const wirelessBadge = document.getElementById("badgeWirelessRec");
+      const securityBadge = document.getElementById("badgeSecurityRec");
+      if (scores.C < 5) {
+        wirelessBadge.classList.remove("hidden");
+      } else {
+        wirelessBadge.classList.add("hidden");
+      }
+      if (scores.B < 5) {
+        securityBadge.classList.remove("hidden");
+      } else {
+        securityBadge.classList.add("hidden");
+      }
+
       latestSummaryText = [
         `【2027 企業網路健檢摘要】`,
         `公司名稱：${company}`,
@@ -595,6 +685,7 @@
         `總分：${total} / 25（${levelInfo.level}）`,
         `A 設備盤點：${scores.A}/5｜B 韌體資安：${scores.B}/5｜C 無線網路：${scores.C}/5｜D 有線供電：${scores.D}/5｜E 維運管理：${scores.E}/5`,
         `改善建議：${levelInfo.advice}`,
+        weakItems.length > 0 ? `待改善題號：${weakItems.map(i => `Q${i.num}`).join("、")}` : `待改善題號：無（全數達標）`,
         `兆勤無線解決方案指南：https://lihi1.me/mYDPv`,
         `企業資安解決方案指南：https://lihi1.me/xCyPS`
       ].join("\n");
